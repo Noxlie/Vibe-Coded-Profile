@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noxlie Bio</title>
+  <meta name="description" content="Personal profile and social links" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-media" id="backgroundMedia" aria-hidden="true"></div>
+  <div class="background-overlay" aria-hidden="true"></div>
+  <div class="background-shapes" aria-hidden="true">
+    <span class="shape shape-a"></span>
+    <span class="shape shape-b"></span>
+    <span class="shape shape-c"></span>
+  </div>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <div class="enter-gate" id="enterGate">
+    <button class="enter-button" id="enterButton" type="button">
+      Click To Enter
+    </button>
+  </div>
+
+  <main class="profile-card" id="profileCard">
+    <header class="profile-header">
+      <img id="avatarImage" class="avatar reveal-step" style="--reveal-order: 1" src="assets/avatar.png" alt="Profile avatar" />
+      <div class="name-row reveal-step" style="--reveal-order: 2">
+        <h1 id="displayName">Nox</h1>
+        <div id="roleBadges" class="role-badges" aria-label="Profile roles"></div>
+      </div>
+      <p id="bioText" class="reveal-step" style="--reveal-order: 3"></p>
+
+      <div class="profile-meta reveal-step" style="--reveal-order: 4">
+        <button id="copyDiscordBtn" class="meta-button" type="button" hidden>Copy Discord</button>
+        <span id="visitCounter" class="visit-counter" hidden></span>
+      </div>
+    </header>
+
+    <section class="mini-bio-section reveal-step" style="--reveal-order: 5" aria-label="Mini bio box">
+      <p class="mini-bio-label">Mini Bio Box</p>
+      <div id="miniBioBox" class="mini-bio-box"></div>
+    </section>
+
+    <section class="links-section reveal-step" style="--reveal-order: 6" aria-label="Social links">
+      <ul id="linksList" class="links-list"></ul>
+    </section>
+
+    <div id="musicRow" class="music-row reveal-step" style="--reveal-order: 7" hidden>
+      <div id="musicViz" class="music-visualizer" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <button id="musicToggle" class="music-toggle" type="button" aria-label="Toggle music" hidden>
+        <span id="musicState">Muted</span>
+      </button>
+      <div class="volume-control">
+        <label for="volumeSlider" class="volume-label">Volume</label>
+        <input
+          id="volumeSlider"
+          class="volume-slider"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value="40"
+          aria-label="Music volume"
+        />
+        <span id="volumeValue" class="volume-value">40%</span>
+      </div>
+    </div>
+    <audio id="bgMusic" loop></audio>
+  </main>
+
+  <noscript>This profile page uses JavaScript to load your links and profile settings.</noscript>
+  <p class="site-signature">made by nox</p>
+  <script src="script.js" defer></script>
+</body>
+</html>
